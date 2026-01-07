@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies - Film Database</title>
+  <link rel="preload" href="src/fonts/Lexend/Lexend-Light.ttf" as="font" crossorigin="anonymous" />
+  <link rel="preload" href="src/fonts/Lexend/Lexend-Medium.ttf" as="font" crossorigin="anonymous" />
+  <link rel="preload" href="src/fonts/Lexend/Lexend-SemiBold.ttf" as="font" crossorigin="anonymous" />
+  
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="flex">
+        <a href="index.html">
+          <img src="src/img/header-logo.svg" alt="logo" class="logo">
+        </a>
+        <nav class="header-nav">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="search.html" class="nav-link">Search</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero section with search -->
+    <section class="search">
+      <div class="container">
+        <h1 class="search-title">The Movie Database.</h1>
+        <p class="search-subtitle">Millions of movies, TV shows and people to discover. Explore now.</p>
+
+        <form id="search-form" class="search-form">
+          <div class="search-radio">
+            <input type="radio" id="movie" name="type" value="movie" checked autocomplete="off">
+            <label for="movie">Movies</label>
+            <input type="radio" id="tv" name="type" value="tv" autocomplete="off">
+            <label for="tv">TV Shows</label>
+          </div>
+
+          <div class="flex">
+            <input id="search-input" name="search-term" type="search" class="search-input" 
+                   placeholder="Search for movies or TV shows..." required>
+            <button type="submit" class="search-icon">
+              <img src="src/img/search.svg" alt="search">
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Now Playing Slider Section -->
+    <section class="now-playing">
+      <div class="container">
+        <h2 class="title">Now in Theaters</h2>
+        <div class="swiper" id="now-playing-slider">
+          <div class="swiper-wrapper" id="now-playing-slider-wrapper">
+            <!-- Movie cards will be inserted here by JavaScript -->
+          </div>
+          <!-- Navigation buttons -->
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <!-- Pagination -->
+          <div class="swiper-pagination"></div>
+          <!-- Scrollbar -->
+          <div class="swiper-scrollbar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movies List with Tabs -->
+    <section class="movies-list">
+      <div class="container">
+        <div class="tabs">
+          <ul class="tabs__list">
+            <li class="tabs__item">
+              <button class="tabs__btn tabs__btn--active" data-tabs-path="now-playing">Now Playing</button>
+            </li>
+            <li class="tabs__item">
+              <button class="tabs__btn" data-tabs-path="popular">Popular</button>
+            </li>
+            <li class="tabs__item">
+              <button class="tabs__btn" data-tabs-path="top-rated">Top Rated</button>
+            </li>
+          </ul>
+
+          <!-- Now Playing Tab -->
+          <div class="tabs__content tabs__content--active" data-tabs-target="now-playing">
+            <div class="content">
+              <h2 class="title">Movies in Theaters</h2>
+              <div id="now-playing-movies" class="movies-grid">
+                <!-- Now playing movies will be loaded here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Tab -->
+          <div class="tabs__content" data-tabs-target="popular">
+            <div class="content">
+              <h2 class="title">Popular Movies</h2>
+              <div id="popular-movies" class="movies-grid">
+                <!-- Popular movies will be loaded here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Rated Tab -->
+          <div class="tabs__content" data-tabs-target="top-rated">
+            <div class="content">
+              <h2 class="title">Top Rated Movies</h2>
+              <div id="top-rated-movies" class="movies-grid">
+                <!-- Top rated movies will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Results Section (hidden by default) -->
+    <section class="search-results" id="search-results-section" style="display: none;">
+      <div class="container">
+        <h2 id="search-results-heading" class="title"></h2>
+        <div id="search-results" class="movies-grid">
+          <!-- Search results will be displayed here -->
+        </div>
+        <div id="pagination" class="pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">Movie Database &copy; <span id="current-year">2024</span>. Using TMDb API</p>
+    </div>
+  </footer>
+
+  <!-- Spinner Component -->
+  <div id="spinner" class="spinner" style="display: none;"></div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  
+  <!-- Main JS -->
+  <script type="module" src="src/js/index.js"></script>
+  
+  <!-- Initialize current year -->
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>
